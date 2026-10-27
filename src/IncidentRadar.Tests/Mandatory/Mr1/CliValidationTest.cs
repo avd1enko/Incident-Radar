@@ -1,3 +1,5 @@
+using IncidentRadar.App.Cli;
+
 namespace IncidentRadar.Tests.Mandatory.Mr1;
 
 /// <summary>Обязательные тесты: валидация аргументов командной строки.</summary>
@@ -10,14 +12,20 @@ public class CliValidationTest
         Assert.Fail("Тест не реализован");
     }
 
-    [Theory(DisplayName = "Неподдерживаемый --output-format -> exit code 2",
-            Skip = "MR1: реализуй тест и удали эту строку")]
+    [Theory(DisplayName = "Неподдерживаемый --output-format -> exit code 2")]
     [InlineData("xml")]
     [InlineData("csv")]
     [InlineData("txt")]
     public void UnsupportedOutputFormatExitsWithTwo(string format)
     {
-        Assert.Fail("Тест не реализован");
+        var parser = new CliParser();
+        string[] args =
+        [
+            "--path", "input.log",
+            "--output-format", format,
+            "--output-path", $"output.{format}"
+        ];
+        Assert.Throws<ArgumentException>(() => parser.ParseArguments(args));
     }
 
     [Fact(DisplayName = "--from больше или равен --to -> exit code 2",
