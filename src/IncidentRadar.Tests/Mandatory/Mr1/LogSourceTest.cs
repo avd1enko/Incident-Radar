@@ -49,7 +49,7 @@ public class LogSourceTest
     }
 
     [Fact(DisplayName = "Лог читается по URL")]
-    public void ReadsRemoteFile()
+    public async Task ReadsRemoteFile()
     {
         const string serverAddress = "http://127.0.0.1:18763/";
         string inputPath = serverAddress + "url.log";
@@ -57,12 +57,47 @@ public class LogSourceTest
         using var server = new HttpListener();
         server.Prefixes.Add(serverAddress);
         server.Start();
+        
+        Task serverTask = Task.Run(async () =>
+            {
+                HttpListenerContext context = await server.GetContextAsync();
+                await using StreamWriter writer = new(context.Response.OutputStream);
+                await writer.WriteLineAsync("test log line");
+                await writer.FlushAsync();
+                context.Response.Close();
+            });
+        
+        var processor = new LogLineProcessor();
+        var reader = new LogReader(inputPath, processor);
+        
+        await reader.ReadInputAsync();
+        await serverTask;
+        
+        Assert.Equal(1, processor.ProcessedLinesCount);
+        Assert.Contains(inputPath, reader.Sources);
     }
 
-    [Fact(DisplayName = "URL вернул 404 -> exit code 2",
-          Skip = "MR1: реализуй тест и удали эту строку")]
-    public void Remote404ExitsWithTwo()
+    [Fact(DisplayName = "URL вернул 404 -> exit code 2")]
+    public async Task Remote404ExitsWithTwo()
     {
-        Assert.Fail("Тест не реализован");
+        const string serverAddress = "http://127.0.0.1:18763/";
+        string inputPath = serverAddress + "url.log";
+
+        using var server = new HttpListener();
+        server.Prefixes.Add(serverAddress);
+        server.Start();
+        
+        Task serverTask = Task.Run(async () =>
+        {
+            HttpListenerContext context = await server.GetContextAsync();
+            context.Response.StatusCode = 404;
+            context.Response.Close();
+        });
+        
+        string[] args = ["--path", inputPath];
+        int exitCode = await RadarApplication.RunAsync(args);
+        await serverTask;
+
+        Assert.Equal(2, exitCode);
     }
 }

@@ -27,7 +27,7 @@ public static class RadarApplication
             return 0;
         }
         catch (Exception ex) when (
-            ex is ArgumentException or FormatException or IOException)
+            ex is ArgumentException or FormatException or IOException or HttpRequestException)
         {
             Console.Error.WriteLine(ex.Message);
             return 2;
