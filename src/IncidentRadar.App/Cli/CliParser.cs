@@ -62,9 +62,9 @@ public class CliParser
         }
 
         string? outputExtension = Path.GetExtension(outputPath);
-        if (outputFormat != "json" && outputFormat != "markdown" &&  outputFormat != null)
+        if (outputFormat != "json" && outputFormat != "markdown" && outputFormat != null)
         {
-            throw new ArgumentException("Output format must be either json or markdown",nameof(outputFormat));
+            throw new ArgumentException("Output format must be either json or markdown", nameof(outputFormat));
         }
 
         if (outputFormat == "json" && outputExtension != ".json")

@@ -34,7 +34,7 @@ public class LogReader
         {
             await ReadGlobAsync();
         }
-        
+
         else if (pathType == "file")
         {
             await ReadFileAsync(InputPath);

@@ -2,5 +2,5 @@ namespace IncidentRadar.App.Processing;
 
 public interface ILogLineProcessor
 {
-    void ProcessLine(string line); 
+    void ProcessLine(string line);
 }

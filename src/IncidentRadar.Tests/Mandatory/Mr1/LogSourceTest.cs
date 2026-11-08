@@ -32,17 +32,17 @@ public class LogSourceTest
     {
         var tempDir = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
         Directory.CreateDirectory(tempDir);
-        
+
         File.WriteAllText(Path.Combine(tempDir, "test.log"), "a");
         File.WriteAllText(Path.Combine(tempDir, "test1.log"), "a");
         File.WriteAllText(Path.Combine(tempDir, "notValid.txt"), "a");
-        
+
         string inputPath = Path.Combine(tempDir, "*.log");
         var processor = new LogLineProcessor();
         var reader = new LogReader(inputPath, processor);
         await reader.ReadInputAsync();
         Directory.Delete(tempDir, true);
-        
+
         Assert.Equal(2, reader.Sources.Count);
         Assert.Contains(Path.Combine(tempDir, "test.log"), reader.Sources);
         Assert.Contains(Path.Combine(tempDir, "test1.log"), reader.Sources);
@@ -57,7 +57,7 @@ public class LogSourceTest
         using var server = new HttpListener();
         server.Prefixes.Add(serverAddress);
         server.Start();
-        
+
         Task serverTask = Task.Run(async () =>
             {
                 HttpListenerContext context = await server.GetContextAsync();
@@ -66,13 +66,13 @@ public class LogSourceTest
                 await writer.FlushAsync();
                 context.Response.Close();
             });
-        
+
         var processor = new LogLineProcessor();
         var reader = new LogReader(inputPath, processor);
-        
+
         await reader.ReadInputAsync();
         await serverTask;
-        
+
         Assert.Equal(1, processor.ProcessedLinesCount);
         Assert.Contains(inputPath, reader.Sources);
     }
@@ -86,14 +86,14 @@ public class LogSourceTest
         using var server = new HttpListener();
         server.Prefixes.Add(serverAddress);
         server.Start();
-        
+
         Task serverTask = Task.Run(async () =>
         {
             HttpListenerContext context = await server.GetContextAsync();
             context.Response.StatusCode = 404;
             context.Response.Close();
         });
-        
+
         string[] args = ["--path", inputPath];
         int exitCode = await RadarApplication.RunAsync(args);
         await serverTask;
