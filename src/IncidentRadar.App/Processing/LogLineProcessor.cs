@@ -7,6 +7,8 @@ public class LogLineProcessor : ILogLineProcessor
 {
     public int ProcessedLinesCount { get; private set; }
     private readonly LogStats _logStats = new LogStats();
+    private readonly DateTime? _startDate;
+    private readonly DateTime? _endDate;
 
     public LogStatsSnapshot GetStats() => new LogStatsSnapshot(
         _logStats.RequestsAmount,
@@ -16,6 +18,12 @@ public class LogLineProcessor : ILogLineProcessor
         _logStats.MaxResponseSize,
         _logStats.P95ResponseSize
     );
+
+    public LogLineProcessor(DateTime? startDate = null, DateTime? endDate = null)
+    {
+        _startDate = startDate;
+        _endDate = endDate;
+    }
 
     public void ProcessLine(string line)
     {
@@ -83,6 +91,15 @@ public class LogLineProcessor : ILogLineProcessor
                 start++;
             }
             var logRecord = CreateLogRecord(lineParts);
+            if (_startDate is not null && logRecord.TimeLocal.Date < _startDate)
+            {
+                return;
+            }
+
+            if (_endDate is not null && logRecord.TimeLocal.Date > _endDate)
+            {
+                return;
+            }
             _logStats.AddToStats(logRecord);
         }
         catch (ArgumentException)

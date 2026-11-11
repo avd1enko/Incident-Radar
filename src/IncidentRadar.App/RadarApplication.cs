@@ -18,7 +18,7 @@ public static class RadarApplication
             var parser = new CliParser();
             ParsedArguments radarSettings = parser.ParseArguments(args);
 
-            var processor = new LogLineProcessor();
+            var processor = new LogLineProcessor(radarSettings.From, radarSettings.To);
             var logReader = new LogReader(radarSettings.InputPath, processor);
             await logReader.ReadInputAsync();
             Console.WriteLine(string.Join(", ", logReader.Sources));
