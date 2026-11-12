@@ -14,7 +14,10 @@ public class LogSourceTest
     public async Task ReadsLocalFile()
     {
         string inputPath = "inputTest.log";
-        await File.WriteAllTextAsync(inputPath, "hello :)");
+        string log = "5.83.131.103 - petrova [01/Mar/2025:00:48:24 +0000]" +
+                    " \"GET /api/v1/accounts HTTP/2.0\" 200 2124 \"-\" \"Debian APT-HTTP/1.3 (2.6.1)\"";
+
+        await File.WriteAllTextAsync(inputPath, log);
         Assert.True(
             File.Exists(inputPath), "Не найден входной файл");
         string[] args =
@@ -52,6 +55,9 @@ public class LogSourceTest
     public async Task ReadsRemoteFile()
     {
         const string serverAddress = "http://127.0.0.1:18763/";
+        string log = "5.83.131.103 - petrova [01/Mar/2025:00:48:24 +0000]" +
+                    " \"GET /api/v1/accounts HTTP/2.0\" 200 2124 \"-\" \"Debian APT-HTTP/1.3 (2.6.1)\"";
+
         string inputPath = serverAddress + "url.log";
 
         using var server = new HttpListener();
@@ -62,7 +68,7 @@ public class LogSourceTest
             {
                 HttpListenerContext context = await server.GetContextAsync();
                 await using StreamWriter writer = new(context.Response.OutputStream);
-                await writer.WriteLineAsync("test log line");
+                await writer.WriteLineAsync(log);
                 await writer.FlushAsync();
                 context.Response.Close();
             });
