@@ -5,11 +5,11 @@ public class LogRecord
     public string Ip { get; }
     public string RemoteUser { get; }
     public DateTimeOffset TimeLocal { get; }
-    
+
     public string Method { get; }
     public string Resource { get; }
     public string Protocol { get; }
-    
+
     public int StatusCode { get; }
     public long ResponseSize { get; }
     public string HttpReferer { get; }
