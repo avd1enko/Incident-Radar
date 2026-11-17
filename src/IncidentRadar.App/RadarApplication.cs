@@ -29,10 +29,48 @@ public static class RadarApplication
                 processor.MalformedLinesCount,
                 processor.GetStats()
                 );
-            string reportText = ReportFormatter.Format(reportStats, radarSettings.OutputFormat!);
-            Console.WriteLine(string.Join(", ", logReader.Sources));
-            Console.WriteLine(logReader.Sources.Count);
-            Console.WriteLine(processor.ProcessedLinesCount);
+
+            string outputFormat;
+
+            if (radarSettings.OutputPath is not null)
+            {
+                if (radarSettings.OutputPath.EndsWith(".md"))
+                {
+                    outputFormat = "markdown";
+                }
+                else if (radarSettings.OutputPath.EndsWith(".json"))
+                {
+                    outputFormat = "json";
+                }
+                else if (radarSettings.OutputPath.EndsWith(".adoc"))
+                {
+                    outputFormat = "adoc";
+                }
+                else
+                {
+                    throw new ArgumentException($"Unknown output file format {radarSettings.OutputPath}");
+                }
+                
+            }
+            else
+            {
+                outputFormat = radarSettings.OutputFormat ?? "markdown";
+            }
+            
+            string reportText = ReportFormatter.Format(reportStats, outputFormat);
+            if (radarSettings.OutputPath is not null)
+            {
+                if (File.Exists(radarSettings.OutputPath))
+                {
+                    throw new IOException("File already exists");
+                }
+                await File.WriteAllTextAsync(radarSettings.OutputPath, reportText);
+            }
+            else
+            {
+                Console.WriteLine(reportText);
+            }
+
             return 0;
         }
         catch (Exception ex) when (

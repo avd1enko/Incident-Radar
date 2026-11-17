@@ -66,14 +66,19 @@ public class CliParser
         {
             throw new ArgumentException("Output format must be either json or markdown", nameof(outputFormat));
         }
+        
+        if (outputPath is not null)
+        {
 
-        if (outputFormat == "json" && outputExtension != ".json")
-        {
-            throw new ArgumentException("Output file extension must be same as output format (json - .json)");
-        }
-        if (outputFormat == "markdown" && outputExtension != ".md")
-        {
-            throw new ArgumentException("Output file extension must be same as output format (markdown - .md)");
+            if (outputFormat == "json" && outputExtension != ".json")
+            {
+                throw new ArgumentException("Output file extension must be same as output format (json - .json)");
+            }
+
+            if (outputFormat == "markdown" && outputExtension != ".md")
+            {
+                throw new ArgumentException("Output file extension must be same as output format (markdown - .md)");
+            }
         }
 
         var parsedArguments = new ParsedArguments(inputPath, outputFormat, outputPath, from, to);
