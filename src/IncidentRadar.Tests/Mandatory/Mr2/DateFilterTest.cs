@@ -38,7 +38,7 @@ public class DateFilterTest
         processor.ProcessLine(log2);
         processor.ProcessLine(log3);
 
-        Assert.Equal(2, processor.ProcessedLinesCount);
+        Assert.Equal(2, processor.GetStats().RequestsAmount);
     }
 
     [Fact(DisplayName = "Только --to: открытая левая граница")]
@@ -60,7 +60,7 @@ public class DateFilterTest
         processor.ProcessLine(log2);
         processor.ProcessLine(log3);
 
-        Assert.Equal(2, processor.ProcessedLinesCount);
+        Assert.Equal(2, processor.GetStats().RequestsAmount);
     }
 
     [Fact(DisplayName = "Обе границы: период включительно")]
@@ -86,6 +86,6 @@ public class DateFilterTest
         processor.ProcessLine(log3);
         processor.ProcessLine(log4);
 
-        Assert.Equal(2, processor.ProcessedLinesCount);
+        Assert.Equal(2, processor.GetStats().RequestsAmount);
     }
 }

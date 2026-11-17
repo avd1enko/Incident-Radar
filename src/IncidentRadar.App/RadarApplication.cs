@@ -1,6 +1,8 @@
 using IncidentRadar.App.Cli;
+using IncidentRadar.App.Domain;
 using IncidentRadar.App.IO;
 using IncidentRadar.App.Processing;
+using IncidentRadar.App.ReportFormatting;
 
 namespace IncidentRadar.App;
 
@@ -21,6 +23,13 @@ public static class RadarApplication
             var processor = new LogLineProcessor(radarSettings.From, radarSettings.To);
             var logReader = new LogReader(radarSettings.InputPath, processor);
             await logReader.ReadInputAsync();
+            var reportStats = new ReportStats(
+                logReader.Sources,
+                processor.ProcessedLinesCount,
+                processor.MalformedLinesCount,
+                processor.GetStats()
+                );
+            string reportText = ReportFormatter.Format(reportStats, radarSettings.OutputFormat!);
             Console.WriteLine(string.Join(", ", logReader.Sources));
             Console.WriteLine(logReader.Sources.Count);
             Console.WriteLine(processor.ProcessedLinesCount);

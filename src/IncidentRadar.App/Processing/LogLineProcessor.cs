@@ -6,6 +6,7 @@ namespace IncidentRadar.App.Processing;
 public class LogLineProcessor : ILogLineProcessor
 {
     public int ProcessedLinesCount { get; private set; }
+    public int MalformedLinesCount { get; private set; }
     private readonly LogStats _logStats = new LogStats();
     private readonly DateTime? _startDate;
     private readonly DateTime? _endDate;
@@ -27,6 +28,7 @@ public class LogLineProcessor : ILogLineProcessor
 
     public void ProcessLine(string line)
     {
+        ProcessedLinesCount++;
         try
         {
             var logRecord = LogLineParser.Parse(line);
@@ -40,10 +42,10 @@ public class LogLineProcessor : ILogLineProcessor
                 return;
             }
             _logStats.AddToStats(logRecord);
-            ProcessedLinesCount++;
         }
         catch (ArgumentException)
         {
+            MalformedLinesCount++;
             Console.Error.WriteLine("WARN: skipped malformed log line");
         }
     }
