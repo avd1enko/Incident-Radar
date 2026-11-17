@@ -33,7 +33,7 @@ public class ReportAndExitCodeTest
 
             string json = await File.ReadAllTextAsync(outputPath);
             using JsonDocument document = JsonDocument.Parse(json);
-            
+
             JsonElement report = document.RootElement;
 
             string[] fields =

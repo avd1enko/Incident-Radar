@@ -20,7 +20,7 @@ public class ReportStats
         {
             throw new ArgumentNullException(nameof(stats));
         }
-        if (processedLinesCount < 0 || malformedLinesCount < 0 || stats.RequestsAmount < 0 || malformedLinesCount > processedLinesCount )
+        if (processedLinesCount < 0 || malformedLinesCount < 0 || stats.RequestsAmount < 0 || malformedLinesCount > processedLinesCount)
         {
             throw new ArgumentException("Wrong data for report");
         }

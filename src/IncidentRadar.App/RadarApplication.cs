@@ -50,13 +50,13 @@ public static class RadarApplication
                 {
                     throw new ArgumentException($"Unknown output file format {radarSettings.OutputPath}");
                 }
-                
+
             }
             else
             {
                 outputFormat = radarSettings.OutputFormat ?? "markdown";
             }
-            
+
             string reportText = ReportFormatter.Format(reportStats, outputFormat);
             if (radarSettings.OutputPath is not null)
             {

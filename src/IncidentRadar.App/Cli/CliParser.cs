@@ -66,7 +66,7 @@ public class CliParser
         {
             throw new ArgumentException("Output format must be either json or markdown", nameof(outputFormat));
         }
-        
+
         if (outputPath is not null)
         {
 

@@ -6,12 +6,12 @@ namespace IncidentRadar.App.ReportFormatting;
 
 public class MarkdownReportFormatter
 {
-     public static string Format(ReportStats reportStats)
+    public static string Format(ReportStats reportStats)
     {
         var builder = new StringBuilder();
 
         builder.AppendLine("# Статистика nginx-логов");
-        
+
         builder.AppendLine("## Источники");
         builder.AppendLine();
         builder.AppendLine("| Название |");
@@ -31,7 +31,7 @@ public class MarkdownReportFormatter
         builder.AppendLine($"| Некорректных строк | {reportStats.MalformedLinesCount} |");
         builder.AppendLine($"| Количество запросов | {reportStats.Stats.RequestsAmount} |");
         builder.AppendLine();
-        
+
         builder.AppendLine("## Размер ответа в байтах");
         builder.AppendLine();
         builder.AppendLine("| Метрика | Значение |");
@@ -40,7 +40,7 @@ public class MarkdownReportFormatter
         builder.AppendLine($"| Максимальный | {reportStats.Stats.MaxResponseSize} |");
         builder.AppendLine($"| p95 | {reportStats.Stats.P95ResponseSize:F2} |");
         builder.AppendLine();
-        
+
         builder.AppendLine("## Топ ресурсов");
         builder.AppendLine();
         builder.AppendLine("| Метрика | Значение |");
