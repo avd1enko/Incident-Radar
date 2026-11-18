@@ -26,7 +26,8 @@ public static class JsonReportFormatter
                 count = pair.Value
             }),
             responseCodes = reportStats.Stats.ResponseCodesDistribution,
-            protocols = reportStats.Stats.Protocols
+            protocols = reportStats.Stats.Protocols,
+            requestsByDayOfWeek = reportStats.Stats.RequestsByDayOfWeek
         };
         return JsonSerializer.Serialize(report);
     }

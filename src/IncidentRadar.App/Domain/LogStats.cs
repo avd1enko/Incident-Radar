@@ -5,6 +5,7 @@ public class LogStats
     public int RequestsAmount { get; private set; } = 0;
     public Dictionary<int, int> ResponseCodesDistribution { get; private set; } = new Dictionary<int, int>();
     public Dictionary<string, int> ResourcesDistribution { get; private set; } = new Dictionary<string, int>();
+    public Dictionary<DayOfWeek, int> RequestsByDayOfWeek { get; } = [];
     public HashSet<string> Protocols { get; } = [];
 
     public IEnumerable<KeyValuePair<string, int>> TopResources =>
@@ -44,6 +45,14 @@ public class LogStats
         MaxResponseSize = Math.Max(MaxResponseSize, logRecord.ResponseSize);
         _responseSizes.Add(logRecord.ResponseSize);
         Protocols.Add(logRecord.Protocol);
+        DayOfWeek day = logRecord.TimeLocal.DayOfWeek;
+
+        if (!RequestsByDayOfWeek.ContainsKey(day))
+        {
+            RequestsByDayOfWeek[day] = 0;
+        }
+
+        RequestsByDayOfWeek[day]++;
     }
 
     private void AddRequest()

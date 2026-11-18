@@ -18,7 +18,8 @@ public class LogLineProcessor : ILogLineProcessor
         _logStats.AvgResponseSize,
         _logStats.MaxResponseSize,
         _logStats.P95ResponseSize,
-        _logStats.Protocols.ToList().AsReadOnly()
+        _logStats.Protocols.ToList().AsReadOnly(), 
+        new ReadOnlyDictionary<DayOfWeek, int>(new Dictionary<DayOfWeek, int>(_logStats.RequestsByDayOfWeek))
     );
 
     public LogLineProcessor(DateTime? startDate = null, DateTime? endDate = null)

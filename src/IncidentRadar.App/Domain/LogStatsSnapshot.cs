@@ -7,5 +7,6 @@ public record LogStatsSnapshot(
         decimal AvgResponseSize,
         long MaxResponseSize,
         decimal P95ResponseSize,
-        IReadOnlyList<string> Protocols
+        IReadOnlyList<string> Protocols,
+        IReadOnlyDictionary<DayOfWeek, int> RequestsByDayOfWeek
     );

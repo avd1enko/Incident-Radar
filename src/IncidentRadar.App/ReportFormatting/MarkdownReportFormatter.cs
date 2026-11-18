@@ -62,13 +62,25 @@ public class MarkdownReportFormatter
         builder.AppendLine();
         builder.AppendLine("## Протоколы");
         builder.AppendLine();
-        builder.AppendLine("| Протокол |");
+        builder.AppendLine("| Название |");
         builder.AppendLine("| --- |");
 
         foreach (string protocol in reportStats.Stats.Protocols)
         {
             builder.AppendLine($"| {protocol} |");
         }
+        
+        builder.AppendLine();
+        builder.AppendLine("## Кол-во запросов по дням недели");
+        builder.AppendLine();
+        builder.AppendLine("| День | Количество запросов |");
+        builder.AppendLine("| --- | --- |");
+
+        foreach (var pair in reportStats.Stats.RequestsByDayOfWeek)
+        {
+            builder.AppendLine($"| {pair.Key} | {pair.Value} |");
+        }
+        
         return builder.ToString();
     }
 }
