@@ -3,9 +3,9 @@ using IncidentRadar.App.Domain;
 
 namespace IncidentRadar.App.ReportFormatting;
 
-public static class JsonReportFormatter
+public class JsonReportFormatter: IReportFormatter
 {
-    public static string Format(ReportStats reportStats)
+    public string Format(ReportStats reportStats)
     {
         var report = new
         {

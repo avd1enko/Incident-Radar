@@ -62,9 +62,9 @@ public class CliParser
         }
 
         string? outputExtension = Path.GetExtension(outputPath);
-        if (outputFormat != "json" && outputFormat != "markdown" && outputFormat != null)
+        if (outputFormat != "json" && outputFormat != "markdown" && outputFormat != "adoc" && outputFormat != null)
         {
-            throw new ArgumentException("Output format must be either json or markdown", nameof(outputFormat));
+            throw new ArgumentException("Output format must be either json, markdown or adoc", nameof(outputFormat));
         }
 
         if (outputPath is not null)
@@ -78,6 +78,12 @@ public class CliParser
             if (outputFormat == "markdown" && outputExtension != ".md")
             {
                 throw new ArgumentException("Output file extension must be same as output format (markdown - .md)");
+            }
+            
+            if (outputFormat == "adoc" && outputExtension != ".adoc")
+            {
+                throw new ArgumentException(
+                    "Output file extension must be same as output format (adoc - .adoc)");
             }
         }
 

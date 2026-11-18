@@ -5,12 +5,14 @@ public class ReportFormatter
 {
     public static string Format(ReportStats reportStats, string outputFormat)
     {
-        return outputFormat switch
+        IReportFormatter formatter = outputFormat switch
         {
-            "markdown" => MarkdownReportFormatter.Format(reportStats),
-            "json" => JsonReportFormatter.Format(reportStats),
-            // "adoc" => AdocReportFormatter.Format(reportStats),
-            _ => throw new ArgumentException()
+            "markdown" => new MarkdownReportFormatter(),
+            "json" => new JsonReportFormatter(),
+            "adoc" => new AdocReportFormatter(),
+            _ => throw new ArgumentException("Unknown output format")
         };
+
+        return formatter.Format(reportStats);
     }
 }
