@@ -46,6 +46,39 @@
 
 [Пример сформированного отчета markdown](report.md)
 
+## Бонусы
+
+- отчёт в формате AsciiDoc (пример [Adoc report](reportAdoc.adoc))
+- распределение запросов по дням недели (можно увидеть в [этом отчете](comparison.md), раздел *Кол-во запросов по дням недели*)
+- список уникальных протоколов (можно увидеть в [этом отчете](comparison.md), раздел *Протоколы*)
+- названия HTTP-статусов в Markdown-отчёте через HttpStatusCode (можно увидеть в [этом отчете](comparison.md), раздел *Коды ответа*)
+- вывод отчёта в консоль, если выходной файл не указан
+- сравнение двух временных периодов в markdown: а именно количество запросов, метрики размера ответа и распределение статусов (можно увидеть в [этом отчете](comparison.md), раздел *Сравнение периодов*)
+
+### Запуск
+
+#### AsciiDoc
+
+Из корня проекта:
+
+    dotnet run --project src/IncidentRadar.App -- --path samples/logs/access-2025-03-01.log -f adoc -o report.adoc
+
+#### Вывод в консоль
+
+    dotnet run --project src/IncidentRadar.App -- --path samples/logs/access-2025-03-01.log -f json
+
+или
+
+    dotnet run --project src/IncidentRadar.App -- --path samples/logs/access-2025-03-01.log
+
+#### Сравнение периодов
+
+Первый период задаётся параметрами --from и --to
+Второй период задаётся параметрами --compare-from и --compare-to
+Наличие хотя бы одной границы второго интервала включает сравнение
+
+    dotnet run --project src/IncidentRadar.App -- --path 'samples/logs/access-2025-03-01.log' --from 2025-03-01 --to 2025-03-02 --compare-from 2025-03-02 --compare-to 2025-03-03 -o comparison.md
+
 # Проект 3. Incident Radar
 
 CLI-утилита для анализа NGINX-логов. Читает логи (файлы, glob-маски или URL),
