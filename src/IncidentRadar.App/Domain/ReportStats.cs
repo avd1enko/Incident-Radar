@@ -7,10 +7,13 @@ public class ReportStats
     public int ProcessedLinesCount { get; }
     public int MalformedLinesCount { get; }
     public LogStatsSnapshot Stats { get; }
+    public LogStatsSnapshot? CompareStats { get; }
+    public string? FirstPeriod { get; }
+    public string? SecondPeriod { get; }
 
     public ReportStats(
         IReadOnlyList<string> files, int processedLinesCount,
-        int malformedLinesCount, LogStatsSnapshot stats)
+        int malformedLinesCount, LogStatsSnapshot stats, LogStatsSnapshot? compareStats = null, string? firstPeriod = null, string? secondPeriod = null)
     {
         if (files is null)
         {
@@ -29,5 +32,8 @@ public class ReportStats
         ProcessedLinesCount = processedLinesCount;
         MalformedLinesCount = malformedLinesCount;
         Stats = stats;
+        CompareStats = compareStats;
+        FirstPeriod = firstPeriod;
+        SecondPeriod = secondPeriod;
     }
 }

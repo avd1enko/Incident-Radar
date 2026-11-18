@@ -81,6 +81,48 @@ public class MarkdownReportFormatter : IReportFormatter
             builder.AppendLine($"| {pair.Key} | {pair.Value} |");
         }
         
+        if (reportStats.CompareStats is not null)
+        {
+            LogStatsSnapshot first = reportStats.Stats;
+            LogStatsSnapshot second = reportStats.CompareStats;
+
+            builder.AppendLine();
+            builder.AppendLine("## Сравнение периодов");
+            builder.AppendLine();
+            builder.AppendLine($"Первый период: {reportStats.FirstPeriod}");
+            builder.AppendLine();
+            builder.AppendLine($"Второй период: {reportStats.SecondPeriod}");
+            builder.AppendLine();
+            builder.AppendLine("| Метрика | Первый период | Второй период | Разница |");
+            builder.AppendLine("| --- | --- | --- | --- |");
+            builder.AppendLine(
+                $"| Количество запросов | {first.RequestsAmount} | {second.RequestsAmount} | {second.RequestsAmount - first.RequestsAmount} |");
+            builder.AppendLine(
+                $"| Средний размер ответа | {first.AvgResponseSize:F2} | {second.AvgResponseSize:F2} | {second.AvgResponseSize - first.AvgResponseSize:F2} |");
+            builder.AppendLine(
+                $"| Максимальный размер ответа | {first.MaxResponseSize} | {second.MaxResponseSize} | {second.MaxResponseSize - first.MaxResponseSize} |");
+            builder.AppendLine(
+                $"| p95 | {first.P95ResponseSize:F2} | {second.P95ResponseSize:F2} | {second.P95ResponseSize - first.P95ResponseSize:F2} |");
+
+            builder.AppendLine();
+            builder.AppendLine("### Коды ответа");
+            builder.AppendLine();
+            builder.AppendLine("| Код | Первый период | Второй период | Разница |");
+            builder.AppendLine("| --- | --- | --- | --- |");
+
+            var codes = first.ResponseCodesDistribution.Keys
+                .Union(second.ResponseCodesDistribution.Keys);
+
+            foreach (int code in codes)
+            {
+                first.ResponseCodesDistribution.TryGetValue(code, out int firstCount);
+                second.ResponseCodesDistribution.TryGetValue(code, out int secondCount);
+
+                builder.AppendLine(
+                    $"| {code} | {firstCount} | {secondCount} | {secondCount - firstCount} |");
+            }
+        }
+        
         return builder.ToString();
     }
 }

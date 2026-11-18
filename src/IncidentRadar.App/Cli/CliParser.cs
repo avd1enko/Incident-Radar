@@ -14,6 +14,8 @@ public class CliParser
         string? outputPath = null;
         DateTime? from = null;
         DateTime? to = null;
+        DateTime? compareFrom = null;
+        DateTime? compareTo = null;
         for (int i = 0; i < args.Length; i++)
         {
             if (args[i + 1].StartsWith("--"))
@@ -46,6 +48,16 @@ public class CliParser
                     to = DateTime.Parse(args[i + 1]);
                     i++;
                     break;
+                case "--compare-from":
+                    compareFrom = DateTime.Parse(args[i + 1]);
+                    i++;
+                    break;
+
+                case "--compare-to":
+                    compareTo = DateTime.Parse(args[i + 1]);
+                    i++;
+                    break;
+                
                 default:
                     throw new ArgumentException($"Unknown argument {args[i]}");
             }
@@ -54,6 +66,12 @@ public class CliParser
         if (from is not null && to is not null && from >= to)
         {
             throw new ArgumentException("From must be earlier than To");
+        }
+        if (compareFrom is not null &&
+            compareTo is not null &&
+            compareFrom >= compareTo)
+        {
+            throw new ArgumentException("compareFrom must be earlier than compareTo");
         }
 
         if (inputPath == null || string.IsNullOrWhiteSpace(inputPath) || inputPath == "")
@@ -87,7 +105,7 @@ public class CliParser
             }
         }
 
-        var parsedArguments = new ParsedArguments(inputPath, outputFormat, outputPath, from, to);
+        var parsedArguments = new ParsedArguments(inputPath, outputFormat, outputPath, from, to, compareFrom, compareTo);
         return parsedArguments;
     }
 }
