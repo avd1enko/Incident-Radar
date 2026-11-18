@@ -32,7 +32,7 @@ public class LogLineProcessor : ILogLineProcessor
                 new Dictionary<DayOfWeek, int>(stats.RequestsByDayOfWeek))
         );
     }
-    
+
     public LogLineProcessor(DateTime? startDate = null, DateTime? endDate = null, DateTime? compareFrom = null, DateTime? compareTo = null)
     {
         _startDate = startDate;
@@ -48,7 +48,7 @@ public class LogLineProcessor : ILogLineProcessor
         {
             var logRecord = LogLineParser.Parse(line);
             DateTime date = logRecord.TimeLocal.Date;
-            
+
             if ((_startDate is null || date >= _startDate) && (_endDate is null || date <= _endDate))
             {
                 _logStats.AddToStats(logRecord);

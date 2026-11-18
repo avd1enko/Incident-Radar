@@ -10,7 +10,7 @@ public class ParsedArguments
     public DateTime? CompareFrom { get; }
     public DateTime? CompareTo { get; }
 
-    public ParsedArguments(string inputPath, string? outputFormat, string? outputPath, DateTime? from, DateTime? to,  DateTime? compareFrom = null, DateTime? compareTo = null)
+    public ParsedArguments(string inputPath, string? outputFormat, string? outputPath, DateTime? from, DateTime? to, DateTime? compareFrom = null, DateTime? compareTo = null)
     {
         InputPath = inputPath;
         OutputFormat = outputFormat;
@@ -18,6 +18,6 @@ public class ParsedArguments
         From = from;
         To = to;
         CompareFrom = compareFrom;
-        CompareTo = compareTo;  
+        CompareTo = compareTo;
     }
 }

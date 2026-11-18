@@ -3,7 +3,7 @@ using IncidentRadar.App.Domain;
 
 namespace IncidentRadar.App.ReportFormatting;
 
-public class JsonReportFormatter: IReportFormatter
+public class JsonReportFormatter : IReportFormatter
 {
     public string Format(ReportStats reportStats)
     {

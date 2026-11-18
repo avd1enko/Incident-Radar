@@ -38,7 +38,7 @@ public static class RadarApplication
                 string from = "";
                 string to = "";
                 string compareFrom = "";
-                string compareTo= "";
+                string compareTo = "";
 
                 if (radarSettings.From is not null)
                 {
@@ -98,12 +98,12 @@ public static class RadarApplication
             {
                 outputFormat = radarSettings.OutputFormat ?? "markdown";
             }
-            
+
             if (comparePeriods && outputFormat != "markdown")
             {
                 throw new ArgumentException("Period comparison supports only markdown");
             }
-            
+
             string reportText = ReportFormatter.Format(reportStats, outputFormat);
             if (radarSettings.OutputPath is not null)
             {

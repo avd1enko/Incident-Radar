@@ -69,7 +69,7 @@ public class MarkdownReportFormatter : IReportFormatter
         {
             builder.AppendLine($"| {protocol} |");
         }
-        
+
         builder.AppendLine();
         builder.AppendLine("## Кол-во запросов по дням недели");
         builder.AppendLine();
@@ -80,7 +80,7 @@ public class MarkdownReportFormatter : IReportFormatter
         {
             builder.AppendLine($"| {pair.Key} | {pair.Value} |");
         }
-        
+
         if (reportStats.CompareStats is not null)
         {
             LogStatsSnapshot first = reportStats.Stats;
@@ -122,7 +122,7 @@ public class MarkdownReportFormatter : IReportFormatter
                     $"| {code} | {firstCount} | {secondCount} | {secondCount - firstCount} |");
             }
         }
-        
+
         return builder.ToString();
     }
 }

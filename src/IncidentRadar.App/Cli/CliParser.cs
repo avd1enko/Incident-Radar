@@ -57,7 +57,7 @@ public class CliParser
                     compareTo = DateTime.Parse(args[i + 1]);
                     i++;
                     break;
-                
+
                 default:
                     throw new ArgumentException($"Unknown argument {args[i]}");
             }
@@ -97,7 +97,7 @@ public class CliParser
             {
                 throw new ArgumentException("Output file extension must be same as output format (markdown - .md)");
             }
-            
+
             if (outputFormat == "adoc" && outputExtension != ".adoc")
             {
                 throw new ArgumentException(

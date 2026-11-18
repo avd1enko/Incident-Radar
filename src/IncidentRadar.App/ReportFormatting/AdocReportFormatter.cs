@@ -4,9 +4,9 @@ using IncidentRadar.App.Domain;
 
 namespace IncidentRadar.App.ReportFormatting;
 
-public class AdocReportFormatter: IReportFormatter
+public class AdocReportFormatter : IReportFormatter
 {
-     public string Format(ReportStats reportStats)
+    public string Format(ReportStats reportStats)
     {
         var builder = new StringBuilder();
 
