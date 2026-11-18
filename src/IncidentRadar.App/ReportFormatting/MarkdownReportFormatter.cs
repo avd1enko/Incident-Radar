@@ -59,6 +59,16 @@ public class MarkdownReportFormatter
         {
             builder.AppendLine($"| {pair.Key} {(HttpStatusCode)pair.Key} | {pair.Value} |");
         }
+        builder.AppendLine();
+        builder.AppendLine("## Протоколы");
+        builder.AppendLine();
+        builder.AppendLine("| Протокол |");
+        builder.AppendLine("| --- |");
+
+        foreach (string protocol in reportStats.Stats.Protocols)
+        {
+            builder.AppendLine($"| {protocol} |");
+        }
         return builder.ToString();
     }
 }

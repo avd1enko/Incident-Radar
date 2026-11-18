@@ -17,7 +17,8 @@ public class LogLineProcessor : ILogLineProcessor
         _logStats.TopResources.ToList().AsReadOnly(),
         _logStats.AvgResponseSize,
         _logStats.MaxResponseSize,
-        _logStats.P95ResponseSize
+        _logStats.P95ResponseSize,
+        _logStats.Protocols.ToList().AsReadOnly()
     );
 
     public LogLineProcessor(DateTime? startDate = null, DateTime? endDate = null)

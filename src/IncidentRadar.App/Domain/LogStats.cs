@@ -5,6 +5,7 @@ public class LogStats
     public int RequestsAmount { get; private set; } = 0;
     public Dictionary<int, int> ResponseCodesDistribution { get; private set; } = new Dictionary<int, int>();
     public Dictionary<string, int> ResourcesDistribution { get; private set; } = new Dictionary<string, int>();
+    public HashSet<string> Protocols { get; } = [];
 
     public IEnumerable<KeyValuePair<string, int>> TopResources =>
         ResourcesDistribution
@@ -42,6 +43,7 @@ public class LogStats
         _totalResponseSize += logRecord.ResponseSize;
         MaxResponseSize = Math.Max(MaxResponseSize, logRecord.ResponseSize);
         _responseSizes.Add(logRecord.ResponseSize);
+        Protocols.Add(logRecord.Protocol);
     }
 
     private void AddRequest()

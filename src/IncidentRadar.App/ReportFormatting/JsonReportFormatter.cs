@@ -25,7 +25,8 @@ public static class JsonReportFormatter
                 resource = pair.Key,
                 count = pair.Value
             }),
-            responseCodes = reportStats.Stats.ResponseCodesDistribution
+            responseCodes = reportStats.Stats.ResponseCodesDistribution,
+            protocols = reportStats.Stats.Protocols
         };
         return JsonSerializer.Serialize(report);
     }

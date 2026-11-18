@@ -6,5 +6,6 @@ public record LogStatsSnapshot(
         IReadOnlyList<KeyValuePair<string, int>> TopResources,
         decimal AvgResponseSize,
         long MaxResponseSize,
-        decimal P95ResponseSize
+        decimal P95ResponseSize,
+        IReadOnlyList<string> Protocols
     );
