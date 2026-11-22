@@ -7,7 +7,21 @@ namespace IncidentRadar.App.IO;
 public class LogReader
 {
     private string InputPath { get; }
-    private string Extension => Path.GetExtension(InputPath);
+
+    private string Extension
+    {
+        get
+        {
+            if (GetPathType() == "URL")
+            {
+                var uri = new Uri(InputPath);
+                return Path.GetExtension(uri.AbsolutePath);
+            }
+
+            return Path.GetExtension(InputPath);
+        }
+    }
+
     private readonly ILogLineProcessor _processor;
     private readonly List<string> _sources = [];
     public IReadOnlyList<string> Sources => _sources;
@@ -19,6 +33,7 @@ public class LogReader
         {
             throw new ArgumentException("Invalid input file format");
         }
+
         _processor = processor;
     }
 
@@ -41,16 +56,19 @@ public class LogReader
             _sources.Add(InputPath);
         }
     }
+
     private string GetPathType()
     {
         if (InputPath.StartsWith("http"))
         {
             return "URL";
         }
+
         if (InputPath.Contains('*') || InputPath.Contains('?'))
         {
             return "glob";
         }
+
         return "file";
     }
 
@@ -74,6 +92,7 @@ public class LogReader
         {
             directory = ".";
         }
+
         string[] matchingFiles = Directory.GetFiles(directory, searchPattern);
         if (matchingFiles.Length == 0)
         {
