@@ -1,5 +1,6 @@
-// Точка входа в Incident Radar.
+using IncidentRadar.App;
+using IncidentRadar.App.Cli;
+using IncidentRadar.App.IO;
+using IncidentRadar.App.Processing;
 
-// TODO: разобрать аргументы и запустить анализ.
-Console.WriteLine("Incident Radar — шаблон проекта Т-Академии.");
-Console.WriteLine("Ничего ещё не реализовано. Начни с README.");
+return await RadarApplication.RunAsync(args);

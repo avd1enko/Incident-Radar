@@ -1,43 +1,92 @@
+using IncidentRadar.App;
+using IncidentRadar.App.Cli;
+
 namespace IncidentRadar.Tests.Mandatory.Mr1;
 
 /// <summary>Обязательные тесты: валидация аргументов командной строки.</summary>
 public class CliValidationTest
 {
-    [Fact(DisplayName = "Не передан обязательный --path -> exit code 2",
-          Skip = "MR1: реализуй тест и удали эту строку")]
-    public void MissingPathExitsWithTwo()
+    [Fact(DisplayName = "Не передан обязательный --path -> exit code 2")]
+    public async Task MissingPathExitsWithTwo()
     {
-        Assert.Fail("Тест не реализован");
+        string[] args =
+        [
+            "--output-format", "json",
+            "--output-path", "output.json"
+        ];
+        int exitCode = await RadarApplication.RunAsync(args);
+        Assert.Equal(2, exitCode);
     }
 
-    [Theory(DisplayName = "Неподдерживаемый --output-format -> exit code 2",
-            Skip = "MR1: реализуй тест и удали эту строку")]
+    [Theory(DisplayName = "Неподдерживаемый --output-format -> exit code 2")]
     [InlineData("xml")]
     [InlineData("csv")]
     [InlineData("txt")]
-    public void UnsupportedOutputFormatExitsWithTwo(string format)
+    public async Task UnsupportedOutputFormatExitsWithTwo(string format)
     {
-        Assert.Fail("Тест не реализован");
+        string inputPath = "inputTest.log";
+        await File.WriteAllTextAsync(inputPath, "");
+        Assert.True(
+            File.Exists(inputPath), "Не найден входной файл");
+        string[] args =
+        [
+            "--path", inputPath,
+            "--output-format", format,
+            "--output-path", $"output.{format}"
+        ];
+        int exitCode = await RadarApplication.RunAsync(args);
+        Assert.Equal(2, exitCode);
     }
 
-    [Fact(DisplayName = "--from больше или равен --to -> exit code 2",
-          Skip = "MR1: реализуй тест и удали эту строку")]
-    public void FromNotBeforeToExitsWithTwo()
+    [Theory(DisplayName = "--from больше или равен --to -> exit code 2")]
+    [InlineData("2025-03-11", "2024-03-11")]
+    [InlineData("2025-03-11", "2025-03-11")]
+    public async Task FromNotBeforeToExitsWithTwo(string from, string to)
     {
-        Assert.Fail("Тест не реализован");
+        string inputPath = "inputTest.log";
+        await File.WriteAllTextAsync(inputPath, "");
+        Assert.True(
+            File.Exists(inputPath), "Не найден входной файл");
+
+        string[] args =
+        [
+            "--path", inputPath,
+            "--output-format", "json",
+            "--output-path", "output.json",
+            "--from", from,
+            "--to", to
+        ];
+        int exitCode = await RadarApplication.RunAsync(args);
+        Assert.Equal(2, exitCode);
     }
 
-    [Fact(DisplayName = "Несуществующий локальный файл -> exit code 2",
-          Skip = "MR1: реализуй тест и удали эту строку")]
-    public void MissingLocalFileExitsWithTwo()
+    [Fact(DisplayName = "Несуществующий локальный файл -> exit code 2")]
+    public async Task MissingLocalFileExitsWithTwo()
     {
-        Assert.Fail("Тест не реализован");
+        string[] args =
+        [
+            "--path", "notExistingFile.log",
+            "--output-format", "json",
+            "--output-path", "output.json"
+        ];
+        int exitCode = await RadarApplication.RunAsync(args);
+        Assert.Equal(2, exitCode);
     }
 
-    [Fact(DisplayName = "Расширение файла отчёта не соответствует формату -> exit code 2",
-          Skip = "MR1: реализуй тест и удали эту строку")]
-    public void OutputExtensionMismatchExitsWithTwo()
+    [Fact(DisplayName = "Расширение файла отчёта не соответствует формату -> exit code 2")]
+    public async Task OutputExtensionMismatchExitsWithTwo()
     {
-        Assert.Fail("Тест не реализован");
+        string inputPath = "inputTest.log";
+        await File.WriteAllTextAsync(inputPath, "");
+        Assert.True(
+            File.Exists(inputPath), "Не найден входной файл");
+        string[] args =
+        [
+            "--path", inputPath,
+            "--output-format", "markdown",
+            "--output-path", "output.json"
+        ];
+        int exitCode = await RadarApplication.RunAsync(args);
+        Assert.Equal(2, exitCode);
     }
 }
